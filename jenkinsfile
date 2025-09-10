@@ -1,0 +1,29 @@
+pipeline {
+    agent any   // run on any available Jenkins agent (executor)
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Building the project...'
+                // Example: compile Python code
+                sh 'python3 -m py_compile app.py'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                // Example: run unittest
+                sh 'python3 -m unittest test_app.py'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application (simulation)...'
+                sh 'echo "Application deployed successfully!"'
+            }
+        }
+    }
+}
